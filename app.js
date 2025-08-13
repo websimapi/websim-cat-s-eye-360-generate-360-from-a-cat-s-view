@@ -1,4 +1,4 @@
-import L from "leaflet";
+import * as L from "leaflet";
 
 let map, marker;
 const defaultCoords = { lat: 48.8566, lng: 2.3522 }; // Paris default
@@ -203,4 +203,3 @@ document.addEventListener("keydown", (e) => {
     generateBtn.click();
   }
 });
-
