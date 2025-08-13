@@ -81,9 +81,16 @@
         <div id="placeholder" class="placeholder">
           <p>No 360 image yet. Pick a location and press "Generate 360 Image".</p>
         </div>
+
+        <!-- Paw overlay shown on tap/click -->
+        <div id="pawOverlay" aria-hidden="true" class="paw-overlay" style="display:none;">
+          <img src="paw.png" alt="" />
+        </div>
+
         <div id="controlsBottom" class="viewer-controls" style="display:none;">
           <a id="downloadLink" class="button" download="cats-eye-360.jpg">Download Image</a>
           <button id="regenerateBtn">Regenerate</button>
+          <button id="exitFsBtn" class="button" style="display:none;">Exit Fullscreen</button>
         </div>
       </div>
     </section>
@@ -102,4 +109,3 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
-

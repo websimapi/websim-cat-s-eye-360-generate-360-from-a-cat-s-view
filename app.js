@@ -1,6 +1,6 @@
 import * as L from "leaflet";
 
-let map, marker;
+let map, marker, pannellumViewer;
 const defaultCoords = { lat: 48.8566, lng: 2.3522 }; // Paris default
 const mapEl = document.getElementById("map");
 const searchInput = document.getElementById("search");
@@ -17,6 +17,8 @@ const placeholder = document.getElementById("placeholder");
 const downloadLink = document.getElementById("downloadLink");
 const controlsBottom = document.getElementById("controlsBottom");
 const regenerateBtn = document.getElementById("regenerateBtn");
+const pawOverlay = document.getElementById("pawOverlay");
+const exitFsBtn = document.getElementById("exitFsBtn");
 
 heightVal.textContent = `${heightInput.value} cm`;
 heightInput.addEventListener("input", () => {
@@ -151,6 +153,9 @@ async function generateImage() {
     downloadLink.href = result.url;
     downloadLink.style.display = "inline-block";
     controlsBottom.style.display = "flex";
+
+    // attempt to enter fullscreen for immersive experience
+    tryEnterFullscreen();
   } catch (err) {
     console.error("Image generation failed:", err);
     alert("Image generation failed. See console for details.");
@@ -167,10 +172,9 @@ function showPanorama(url) {
   viewerEl.style.display = "block";
   placeholder.style.display = "none";
 
-  // pannellum expects an object config or loadImage
-  // create a simple container element
-  // ensure we remove any previous viewer instances by reusing the same div
-  pannellum.viewer("viewer", {
+  // initialize pannellum viewer (reuse viewer div)
+  // If a previous instance exists, there's no public destroy method; replace container
+  pannellumViewer = pannellum.viewer("viewer", {
     type: "equirectangular",
     panorama: url,
     autoLoad: true,
@@ -178,7 +182,70 @@ function showPanorama(url) {
     compass: true,
     hfov: 110,
   });
+
+  // show paw overlay on pointer/tap events. For mobile, listen for touchstart.
+  // We'll show the paw briefly to simulate a playful paw tap into the scene.
+  const showPaw = (clientX, clientY) => {
+    // position the paw a bit lower center for realism
+    pawOverlay.style.display = "block";
+    pawOverlay.classList.remove("paw-animate");
+    // force reflow to restart animation
+    void pawOverlay.offsetWidth;
+    pawOverlay.classList.add("paw-animate");
+    // auto-hide after animation duration (1.2s)
+    setTimeout(() => {
+      pawOverlay.style.display = "none";
+    }, 1200);
+  };
+
+  // click/tap on the viewer element toggles paw animation
+  viewerEl.addEventListener("click", (ev) => {
+    showPaw(ev.clientX, ev.clientY);
+  }, { passive: true });
+
+  viewerEl.addEventListener("touchstart", (ev) => {
+    showPaw(ev.touches?.[0]?.clientX, ev.touches?.[0]?.clientY);
+  }, { passive: true });
 }
+
+// Enter fullscreen for viewerWrap; show exit button
+async function tryEnterFullscreen() {
+  if (!document.fullscreenElement) {
+    try {
+      if (viewerWrap.requestFullscreen) {
+        await viewerWrap.requestFullscreen();
+      } else if (viewerWrap.webkitRequestFullscreen) {
+        await viewerWrap.webkitRequestFullscreen();
+      }
+      exitFsBtn.style.display = "inline-block";
+    } catch (err) {
+      // ignore failures, user may have blocked fullscreen
+      console.warn("Fullscreen failed:", err);
+    }
+  }
+}
+
+// exit fullscreen button
+exitFsBtn.addEventListener("click", async () => {
+  try {
+    if (document.exitFullscreen) {
+      await document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      await document.webkitExitFullscreen();
+    }
+  } catch (err) {
+    console.warn("Exit fullscreen failed", err);
+  }
+});
+
+// Keep exit button visibility in sync with fullscreen state
+document.addEventListener("fullscreenchange", () => {
+  if (document.fullscreenElement) {
+    exitFsBtn.style.display = "inline-block";
+  } else {
+    exitFsBtn.style.display = "none";
+  }
+});
 
 // event listeners
 generateBtn.addEventListener("click", async () => {
