@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cat's-Eye 360 — Generate 360° from a Cat's View</title>
+
+  <!-- Leaflet CSS (map) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+U0rjN6kPbL0w2b1y0zU8k6P1bYv0Y1fLk+0h6v9Y="
+    crossorigin=""
+  />
+
+  <!-- Pannellum CSS (360 viewer) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "leaflet": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Cat's-Eye 360</h1>
+    <p class="subtitle">Select a place on the map — generate an HD 360° equirectangular image as if a curious cat was standing there.</p>
+  </header>
+
+  <main>
+    <section id="controls">
+      <div class="control-row">
+        <label for="search">Search location (city, address, or "lat,lng")</label>
+        <input id="search" placeholder="e.g. Kyoto, Japan or 35.0116,135.7681" />
+        <button id="geocodeBtn">Go</button>
+      </div>
+
+      <div class="control-row">
+        <label>Cat height above ground</label>
+        <input id="height" type="range" min="0" max="100" value="25" />
+        <span id="heightVal">25 cm</span>
+      </div>
+
+      <div class="control-row">
+        <label for="timeOfDay">Time of Day</label>
+        <select id="timeOfDay">
+          <option>Golden hour (sunrise/sunset)</option>
+          <option>Morning</option>
+          <option>Afternoon</option>
+          <option>Dusk / Blue hour</option>
+          <option>Night (street lights)</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <label for="mood">Scene mood / details</label>
+        <input id="mood" placeholder="e.g. busy market, quiet park, rainy alley" />
+      </div>
+
+      <div class="control-row buttons">
+        <button id="locateBtn">Use my location</button>
+        <button id="generateBtn" class="primary">Generate 360 Image</button>
+      </div>
+
+      <p class="note">Tip: For best results pick a clear outdoor location. The system will generate an equirectangular 2:1 image (HD) for immersive viewing.</p>
+    </section>
+
+    <section id="mapAndViewer">
+      <div id="map" aria-label="Map to select location"></div>
+
+      <div id="viewerWrap">
+        <div id="viewer" style="display:none;"></div>
+        <div id="placeholder" class="placeholder">
+          <p>No 360 image yet. Pick a location and press "Generate 360 Image".</p>
+        </div>
+        <div id="controlsBottom" class="viewer-controls" style="display:none;">
+          <a id="downloadLink" class="button" download="cats-eye-360.jpg">Download Image</a>
+          <button id="regenerateBtn">Regenerate</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Uses OpenStreetMap tiles. Image generation powered by AI. Keep inputs safe and lawful.</small>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+  <!-- App code -->
+  <script type="module" src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
