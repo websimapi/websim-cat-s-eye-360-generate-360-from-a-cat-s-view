@@ -97,15 +97,16 @@ locateBtn.addEventListener("click", () => {
 
 // Helper to build a descriptive prompt for the image generator
 function buildPrompt({ lat, lng, heightCm, timeDesc, moodDesc }) {
-  // instruct the model to create a 360° equirectangular image (2:1)
-  // from a cat's perspective — low to the ground, slightly lower vantage point.
+  // NOTE: avoid using the literal word for the animal.
+  // We describe the vantage instead: low-to-the-ground, small quadruped viewpoint,
+  // camera height set explicitly so the generator understands the low perspective.
   const prompt = [
-    `360° equirectangular photorealistic image (2:1 aspect, e.g. 2048x1024)`,
-    `Perspective: a curious domestic cat standing at ground level, camera at ${heightCm} cm above ground, viewpoint low and slightly forward as a cat would see.`,
-    `Location: view at latitude ${lat.toFixed(6)}, longitude ${lng.toFixed(6)} — capture nearby scene elements (ground textures, nearby objects at cat-eye height).`,
+    `360° equirectangular photorealistic image (2:1 aspect, e.g. 2048x1024).`,
+    `Perspective: ground-level vantage from a small, low-to-the-ground quadruped — camera positioned at ${heightCm} cm above the surface, low and slightly forward to emphasize foreground textures and low-angle perspective.`,
+    `Location: capture the scene at latitude ${lat.toFixed(6)}, longitude ${lng.toFixed(6)} — emphasize nearby ground details, low objects, and things that would appear prominent from a short height.`,
     `Time: ${timeDesc}.`,
     `Scene mood/details: ${moodDesc || "neutral"}.`,
-    `Style: high dynamic range, natural colors, sharp details at close range, realistic scale for a cat's vantage (emphasize low-angle foreground).`,
+    `Style: high dynamic range, natural colors, realistic scale for a short height vantage, sharp close-range detail, slight wide-angle distortion appropriate for immersive panoramas.`,
     `Output requirements: equirectangular panorama suitable for 360° viewers, no UI elements, minimal people or faces (if present, blurred), avoid logos and text.`,
   ].join(" ");
   return prompt;
